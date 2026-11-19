@@ -1,2 +1,2 @@
 # supercuotas
-Extraer datos de supercuotas de Winamax y Marca
+Extraer datos de supercuotas de Winamax, Marca y Versus
