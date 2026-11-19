@@ -1,0 +1,37 @@
+name: Cuotas mejoradas Marca
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '10,40 * * * *'
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: node scrape_marca.js
+        env:
+          GAS_URL: ${{ secrets.GAS_URL }}
+          GAS_KEY: ${{ secrets.GAS_KEY }}
+      - run: node scrape_versus.js
+        if: always()
+        continue-on-error: true
+        env:
+          GAS_URL: ${{ secrets.GAS_URL }}
+          GAS_KEY: ${{ secrets.GAS_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: marca-salida
+          path: |
+            salida_marca.json
+            salida_marca.html
+            captura_marca.png
+            salida_versus.json
+            salida_versus.html
+            captura_versus.png
+          retention-days: 3
