@@ -1,0 +1,26 @@
+name: Odds Boost Interwetten (prueba)
+on:
+  workflow_dispatch:
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm install
+      - run: npx playwright install --with-deps chromium
+      - run: node scrape_interwetten.js
+        env:
+          GAS_URL: ${{ secrets.GAS_URL }}
+          GAS_KEY: ${{ secrets.GAS_KEY }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: interwetten-salida
+          path: |
+            salida_interwetten.json
+            salida_interwetten.html
+            captura_interwetten.png
+          retention-days: 3
