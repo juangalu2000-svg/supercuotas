@@ -1,9 +1,7 @@
 name: Cuotas mejoradas Marca
 on:
   workflow_dispatch:
-  schedule:
-    - cron: '10,40 * * * *'
-jobs:
+  jobs:
   scrape:
     runs-on: ubuntu-latest
     timeout-minutes: 10
