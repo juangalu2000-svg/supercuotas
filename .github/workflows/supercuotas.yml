@@ -1,6 +1,8 @@
 name: Supercuotas Winamax
 on:
   workflow_dispatch:
+  schedule:
+    - cron: '*/15 6-22 * * *'
 jobs:
   scrape:
     runs-on: ubuntu-latest
